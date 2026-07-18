@@ -1,0 +1,20 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: error-de-imagen
+  labels:
+    app: image-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: image-demo
+  template:
+    metadata:
+      labels:
+        app: image-demo
+    spec:
+      containers:
+      - name: nginx-inexistente
+        image: nginx:tag-que-no-existe

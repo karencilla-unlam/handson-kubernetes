@@ -1,0 +1,27 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: detector-de-oom
+  labels:
+    app: oom-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: oom-demo
+  template:
+    metadata:
+      labels:
+        app: oom-demo
+    spec:
+      containers:
+      - name: memory-hog
+        image: polgrid/stress-test:latest
+        command: ["/bin/sh", "-c"]
+        args: ["stress --vm 1 --vm-bytes 150M --timeout 60s"]
+        resources:
+          limits:
+            memory: "50Mi"
+          requests:
+            memory: "20Mi"

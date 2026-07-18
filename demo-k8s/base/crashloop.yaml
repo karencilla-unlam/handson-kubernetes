@@ -1,0 +1,22 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: detector-de-crash
+  labels:
+    app: crash-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crash-demo
+  template:
+    metadata:
+      labels:
+        app: crash-demo
+    spec:
+      containers:
+      - name: app-rota
+        image: alpine:latest
+        command: ["/bin/sh", "-c"]
+        args: ["echo 'Iniciando base de datos...'; sleep 3; echo 'ERROR: No se pudo conectar a la DB!'; exit 1"]

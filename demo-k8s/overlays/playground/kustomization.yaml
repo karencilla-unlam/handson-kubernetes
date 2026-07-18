@@ -1,0 +1,12 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: demo-karen
+
+resources:
+  - ../../base/oom-killed.yaml
+  - ../../base/crashloop.yaml
+  - ../../base/image-error.yaml
+
+namePrefix: demo-
