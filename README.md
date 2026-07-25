@@ -51,6 +51,7 @@ minikube start --driver=docker
 Utilizamos el soporte nativo de Kustomize en `kubectl` (usando el flag `-k`) para inyectar un prefijo (`demo-`) y aplicar todos los manifiestos de un solo saque:
 
 ```bash
+kubectl create ns demo-karen
 kubectl apply -k overlays/playground/
 
 ```
@@ -60,7 +61,7 @@ kubectl apply -k overlays/playground/
 Dejá corriendo un watcher en tu terminal para ver cómo se rompe todo en vivo:
 
 ```bash
-while($true) { Clear-Host; kubectl get pods; Start-Sleep -Seconds 2 }
+while($true) { Clear-Host; kubectl get pods -n demo-karen; Start-Sleep -Seconds 2 }
 
 ```
 
@@ -108,7 +109,7 @@ En Kubernetes **no parchamos contenedores calientes**. Para solucionar los error
 
 * **Diagnóstico:** El contenedor excede el límite de memoria física asignado.
 ```bash
-kubectl describe pod -l app=oom-demo
+kubectl describe pod -l app=oom-demo -n demo-karen
 
 ```
 
@@ -120,7 +121,7 @@ kubectl describe pod -l app=oom-demo
 
 * **Diagnóstico:** El proceso interno de la aplicación falla al iniciar (en este caso, simula un fallo de conexión a base de datos).
 ```bash
-kubectl logs -l app=crash-demo
+kubectl logs -l app=crash-demo -n demo-karen
 
 ```
 
@@ -136,7 +137,7 @@ command: ["nginx", "-g", "daemon off; binario-roto;"]
 
 * **Diagnóstico:** El tag de la imagen no existe o está mal escrito.
 ```bash
-kubectl describe pod -l app=image-demo
+kubectl describe pod -l app=image-demo -n demo-karen
 
 ```
 
