@@ -91,7 +91,7 @@ Verificar conectividad por IP o Service:
 
 ```bash
 ping demo-detector-de-crash
-```bash
+```
 
 Salir de la consola:
 
