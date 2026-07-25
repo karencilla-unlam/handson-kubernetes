@@ -6,3 +6,4 @@ resources:
   - oom-killed.yaml
   - crashloop.yaml
   - image-error.yaml
+  - pod-debug.yaml

@@ -17,6 +17,5 @@ spec:
     spec:
       containers:
       - name: app-rota
-        image: alpine:latest
-        command: ["/bin/sh", "-c"]
-        args: ["echo 'Iniciando base de datos...'; sleep 3; echo 'ERROR: No se pudo conectar a la DB!'; exit 1"]
+        image: nginx:alpine
+        command: ["nginx", "-g", "daemon off; binario-roto;"]

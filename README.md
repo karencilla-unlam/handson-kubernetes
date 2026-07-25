@@ -31,6 +31,7 @@ Para correr esta demo en tu máquina, necesitás tener instalado:
 1. **Docker** (corriendo en segundo plano).
 2. **Minikube** (nuestro motor de Kubernetes local).
 3. **kubectl** (opcional, ya que viene integrado en Minikube).
+4. **K8SLens** (IDE para Kubernetes).
 
 ---
 
@@ -59,12 +60,44 @@ kubectl apply -k overlays/playground/
 Dejá corriendo un watcher en tu terminal para ver cómo se rompe todo en vivo:
 
 ```bash
-kubectl get pods -w
+while($true) { Clear-Host; kubectl get pods; Start-Sleep -Seconds 2 }
 
 ```
 
 *Vas a ver estados como `OOMKilled`, `CrashLoopBackOff` y `ImagePullBackOff`.*
 
+---
+
+## 🛠️ Diagnóstico Activo con Pod de Debug
+
+El entorno de playground incluye un Pod efímero de herramientas para realizar pruebas de red y verificación de DNS internas entre los microservicios.
+
+### Ingresar al Pod e inspeccionar
+Accedemos a la consola interactiva del contenedor de herramientas utilizando `exec -it`:
+
+```bash
+kubectl exec -it demo-pod-debug-busybox -n demo-karen -- sh
+```
+
+Comandos útiles dentro de la consola del Pod:
+
+Probar resolución de DNS interna:
+
+```bash
+nslookup demo-detector-de-crash
+```
+
+Verificar conectividad por IP o Service:
+
+```bash
+ping demo-detector-de-crash
+```bash
+
+Salir de la consola:
+
+```bash
+exit
+```
 ---
 
 ## 🔍 Guía de Diagnóstico y Solución
@@ -80,7 +113,8 @@ kubectl describe pod -l app=oom-demo
 ```
 
 
-* **Solución:** Abrí `base/oom-killed.yaml` y subí el límite de memoria de `50Mi` a `250Mi`.
+* **Solución:** Abrí `base/oom-killed.yaml` y subí el límite de memoria de `30Mi` a `150Mi` y el valor de request de `10Mi` a `50Mi` .
+
 
 ### Case 2: CrashLoopBackOff
 
@@ -91,7 +125,12 @@ kubectl logs -l app=crash-demo
 ```
 
 
-* **Solución:** Abrí `base/crashloop.yaml` y corregí el script simulando una conexión exitosa (asegurándote de mantener el proceso vivo).
+* **Solución:** Abrí `base/crashloop.yaml` y corregí el script simulando una conexión exitosa (asegurándote de mantener el proceso vivo), borrando la siguiente línea:
+
+```bash
+command: ["nginx", "-g", "daemon off; binario-roto;"]
+
+```
 
 ### Case 3: ImagePullBackOff
 

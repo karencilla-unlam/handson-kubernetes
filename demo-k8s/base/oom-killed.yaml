@@ -17,11 +17,11 @@ spec:
     spec:
       containers:
       - name: memory-hog
-        image: polgrid/stress-test:latest
-        command: ["/bin/sh", "-c"]
-        args: ["stress --vm 1 --vm-bytes 150M --timeout 60s"]
+        image: python:3.9-slim
+        command: ["python", "-c"]
+        args: ["import time; print('Iniciando asignación de memoria...'); x = 'A' * 100 * 1024 * 1024; time.sleep(3600)"]
         resources:
           limits:
-            memory: "50Mi"
+            memory: "30Mi"
           requests:
-            memory: "20Mi"
+            memory: "10Mi"
