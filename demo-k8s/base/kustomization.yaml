@@ -7,3 +7,6 @@ resources:
   - crashloop.yaml
   - image-error.yaml
   - pod-debug.yaml
+  - service-oom.yaml
+  - service-crash.yaml
+  - service-image.yaml

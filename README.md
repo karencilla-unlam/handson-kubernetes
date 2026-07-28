@@ -85,13 +85,29 @@ Comandos útiles dentro de la consola del Pod:
 Probar resolución de DNS interna:
 
 ```bash
-nslookup demo-detector-de-crash
+nslookup demo-service-detector-de-crash
+```
+Ejemplo cuando falla: 
+
+```bash
+** server can't find demo-detector-de-crash.demo-karen.svc.cluster.local: NXDOMAIN
 ```
 
 Verificar conectividad por IP o Service:
 
 ```bash
-ping demo-detector-de-crash
+ping demo-service-detector-de-crash
+```
+
+Si se desea verificar por IP, la misma se obtiene desde:
+```bash
+kubectl get pods -n demo-karen -o wide
+``` 
+
+Se busca la IP correspondiente al pod de demo-detector-de-crash (columna IP).
+
+```bash
+ping <IP>
 ```
 
 Salir de la consola:
